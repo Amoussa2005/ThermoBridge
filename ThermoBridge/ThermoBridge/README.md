@@ -1,7 +1,3 @@
-# ThermoBridge
-
-An ESP32-based temperature measurement project using a quarter Wheatstone bridge, a 10 kOhm NTC thermistor, an LM324 instrumentation amplifier, an RC low-pass filter, and an I2C character LCD.
-
 ## 1. Project structure
 
 ```text
@@ -128,8 +124,3 @@ Amplifier_V:0.595,NTC_kOhm:13.095,Temperature_C:19.05
 
 If the LCD is not detected, temperature measurement continues and the values remain available through Serial Monitor.
 
-## 8. Important calibration note
-
-The thermistor's exact manufacturer and Beta coefficient are not yet known. `3950 K` is currently an assumption, not a verified datasheet value. Your current reading near room temperature is encouraging, but one room-temperature comparison does not establish the exact Beta coefficient or measurement accuracy. Use the thermistor datasheet or calibrate against a reliable reference thermometer at two or more temperatures for better accuracy.
-
-The ESP32 `analogReadMilliVolts()` function is used rather than a simple `ADC * 3.3 / 4095` conversion. ADC readings can still have device-specific error, so calibration against a reliable voltmeter is useful.
